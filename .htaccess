@@ -1,0 +1,52 @@
+# ---------------------------------------------------------------------
+# Constituent — Apache configuration
+# Pretty URLs route everything through index.php?r=… and private folders
+# (src/, database/) are never served directly.
+#
+# nginx equivalent (inside your server block):
+#   location ~ ^/(src|database)/ { deny all; }
+#   location ~ ^/config\.php$   { deny all; }
+#   location / { try_files $uri $uri/ /index.php?r=$uri&$args; }
+#   location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name; fastcgi_pass unix:/run/php/php8.3-fpm.sock; }
+# ---------------------------------------------------------------------
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # If installed in a sub-folder and routes 404, set it here, e.g.  RewriteBase /feedback/
+  # RewriteBase /
+
+  # Block private code and data.
+  RewriteRule ^(src|database)(/|$) - [F,L]
+  RewriteRule ^config\.php$ - [F,L]
+
+  # Everything that isn't a real file or folder goes to the router.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)$ index.php?r=$1 [QSA,L]
+</IfModule>
+
+<FilesMatch "\.(sql|md|lock|json)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
+<Files "site.webmanifest">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+</Files>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+</IfModule>
