@@ -7,7 +7,7 @@ You (the instance admin) add and remove small-business customers. Each business 
 ## Highlights
 
 - **Micro-surveys** — CSAT (emoji), stars, NPS, CES and thumbs, each paired with a conditional “why” that changes with the score. A built-in coach flags forms that are long or use leading questions.
-- **One-tap capture** — put the first question in an email or SMS. One tap saves the score right away, even if the customer closes the page.
+- **One-tap capture** — put the first question in an email. One tap saves the score right away, even if the customer closes the page.
 - **Sentiment built in** — every response is scored offline from the customer’s words and score, grouped into themes, and ranked by impact so you know what to fix first.
 - **Ask your feedback** — plain-English questions (“Why are customers unhappy this month?”) answered with stats and real quotes.
 - **Close the loop** — email, Slack and Discord alerts, a 24-hour response clock, replies from the inbox that resolve the item, and “You said, we did” updates.

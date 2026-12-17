@@ -8,7 +8,7 @@
  *
  * Outbound HTTP uses cURL with short timeouts so a slow endpoint never
  * delays the customer's form submission noticeably.
- * EXTEND: add SMS (e.g. Twilio) by adding a method and calling it in alert().
+ * EXTEND: add another alert channel by adding a method and calling it in alert().
  */
 namespace App;
 

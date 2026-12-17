@@ -7,7 +7,7 @@
  *   POST /s/{slug}        full submission
  *   GET  /wall/{slug}     public testimonial wall + "You said, we did"
  *
- * URL params: score, src, ref, name, email, ch (link|qr|email|sms) and any
+ * URL params: score, src, ref, name, email, ch (link|qr|email|receipt) and any
  * other key (staff, location, order_id…) which is stored as metadata.
  * Anti-spam: signed time token (min 2s), honeypot, IP rate limit and
  * optional Cloudflare Turnstile.
@@ -16,7 +16,7 @@ namespace App;
 
 class PublicController
 {
-    private const CHANNELS = ['link', 'qr', 'email', 'sms', 'embed', 'kiosk', 'receipt'];
+    private const CHANNELS = ['link', 'qr', 'email', 'embed', 'kiosk', 'receipt'];
 
     /** Load survey + business; handles preview, closed and suspended states. */
     private function load(string $slug, bool $allowPreview = true): array

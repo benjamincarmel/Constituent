@@ -62,7 +62,7 @@ class DemoSeeder
         foreach (DB::all('SELECT id, name FROM {tags} WHERE business_id = ?', [$bid]) as $t) $tags[$t['name']] = (int)$t['id'];
         $ownerId = (int)DB::value("SELECT id FROM {users} WHERE business_id = ? AND role = 'owner'", [$bid]);
 
-        $sources = [['counter-qr', 'qr', 38], ['receipt', 'qr', 18], ['email', 'email', 20], ['sms', 'sms', 12], ['website', 'embed', 8], ['kiosk', 'kiosk', 4]];
+        $sources = [['counter-qr', 'qr', 38], ['receipt', 'qr', 18], ['email', 'email', 26], ['website', 'embed', 14], ['kiosk', 'kiosk', 4]];
         $staff = ['maria' => 0.9, 'alex' => 0.6, 'jordan' => 0.1];
         $positives = [];
 

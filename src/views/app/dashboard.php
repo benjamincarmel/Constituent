@@ -30,7 +30,7 @@ $pctDelta = fn($a, $b) => (!$b) ? null : (int)round(($a - $b) / $b * 100);
       </li>
       <li class="<?= $shareSurvey && $shareSurvey['status'] === 'live' ? 'is-done' : '' ?>">
         <span class="steps__n">02</span>
-        <div><strong>Meet customers where they are</strong><p class="muted">Print a QR counter sign, add one-click stars to emails and texts, or embed it on your site.</p>
+        <div><strong>Meet customers where they are</strong><p class="muted">Print a QR counter sign, add one-click stars to your emails, or embed it on your site.</p>
           <?php if ($shareSurvey): ?><a class="btn btn--ghost btn--sm" href="<?= url('app/surveys/' . $shareSurvey['id'] . '/share') ?>">Open sharing kit</a><?php endif; ?></div>
       </li>
       <li>

@@ -45,7 +45,7 @@ class Templates
             'ces' => [
                 'name' => 'Ease of service (CES)',
                 'blurb' => 'Spot friction in ordering, booking or getting help.',
-                'best' => 'Post-support SMS, checkout',
+                'best' => 'Post-support email, checkout',
                 'icon' => 'bolt',
                 'questions' => [
                     ['type' => 'ces', 'label' => 'How easy was it to get what you needed today?', 'required' => true],

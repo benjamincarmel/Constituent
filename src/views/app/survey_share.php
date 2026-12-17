@@ -1,5 +1,5 @@
 <?php
-/** Sharing kit: link, one-click email/SMS, QR + print sign, embeds, kiosk, metadata tagging, playbook. */
+/** Sharing kit: link, one-click email, QR + print sign, embeds, kiosk, metadata tagging, playbook. */
 $b = App\Auth::business();
 $accent = safe_color($s['theme_color'] ?: $b['brand_color']);
 $type = $primary['type'] ?? null;
@@ -30,7 +30,7 @@ $display = function (int $v) use ($type) {
 
 <section class="grid g-2">
   <div class="card stack">
-    <div class="card__head"><div><h3><?= icon('link', 'i i--sm') ?> Survey link</h3><p class="muted small">Works anywhere: receipts, bios, emails, texts.</p></div></div>
+    <div class="card__head"><div><h3><?= icon('link', 'i i--sm') ?> Survey link</h3><p class="muted small">Works anywhere: receipts, bios, emails, social posts.</p></div></div>
     <div class="copy"><input class="input" value="<?= e($link) ?>" readonly><button class="btn btn--primary" data-copy="<?= e($link) ?>"><?= icon('copy') ?> Copy</button></div>
     <div class="copy"><input class="input" value="<?= e($link . (str_contains($link, '?') ? '&' : '?') . 'kiosk=1') ?>" readonly><button class="btn btn--ghost" data-copy="<?= e($link . (str_contains($link, '?') ? '&' : '?') . 'kiosk=1') ?>"><?= icon('tablet') ?> Kiosk</button></div>
     <p class="help">Kiosk mode resets itself <?= (int)$s['kiosk_reset'] ?>s after each response — perfect for a tablet at the counter.</p>
@@ -55,14 +55,14 @@ $display = function (int $v) use ($type) {
 </section>
 
 <section class="card stack">
-  <div class="card__head"><div><h3><?= icon('mail', 'i i--sm') ?> One-click email & SMS</h3>
-    <p class="muted small">The first question goes right into your message. One tap records the score instantly — even if they close the page — then opens the form for the “why”.</p></div></div>
+  <div class="card__head"><div><h3><?= icon('mail', 'i i--sm') ?> One-click email</h3>
+    <p class="muted small">The first question goes right into your email. One tap records the score instantly — even if they close the page — then opens the form for the “why”.</p></div></div>
   <?php if (!$scale): ?>
     <p class="muted">Add a score question (CSAT, stars, NPS, CES or thumbs) to use one-click links.</p>
   <?php else: ?>
     <div class="grid g-2">
       <div class="stack">
-        <label class="field"><span>Merge tags from your email/SMS tool <small class="muted">(optional)</small></span>
+        <label class="field"><span>Merge tags from your email tool <small class="muted">(optional)</small></span>
           <input class="input mono" data-merge placeholder="email={{email}}&name={{first_name}}&ref={{order_id}}">
           <small class="help">Passing <code>email</code>/<code>name</code> means customers are never asked who they are. Any other key (e.g. <code>staff</code>) becomes a tag.</small></label>
         <div class="email-preview" data-email-preview style="--accent:<?= e($accent) ?>">
@@ -76,9 +76,6 @@ $display = function (int $v) use ($type) {
         <label class="field"><span>Email HTML — paste into Mailchimp, Square, HubSpot, Gmail…</span>
           <textarea class="input mono code" rows="7" readonly data-email-code></textarea></label>
         <button type="button" class="btn btn--ghost btn--sm" data-copy-from="[data-email-code]"><?= icon('copy') ?> Copy email HTML</button>
-        <label class="field"><span>SMS text</span>
-          <textarea class="input" rows="2" readonly data-sms-code>Thanks for visiting <?= e($b['name']) ?>! How did we do? <?= e(App\SurveyController::publicUrl($s, ['ch' => 'sms'])) ?></textarea></label>
-        <button type="button" class="btn btn--ghost btn--sm" data-copy-from="[data-sms-code]"><?= icon('copy') ?> Copy SMS</button>
       </div>
     </div>
     <script type="application/json" id="share-data"><?= json_encode([
@@ -120,8 +117,8 @@ $display = function (int $v) use ($type) {
     <table class="table table--compact">
       <thead><tr><th>Business</th><th>Channel</th><th>Timing</th></tr></thead>
       <tr><td>Retail & cafés</td><td>QR on receipt or counter</td><td>At checkout</td></tr>
-      <tr><td>Home, auto, salon</td><td>Text message</td><td>1–2 h after the job</td></tr>
-      <tr><td>E-commerce</td><td>Email or SMS</td><td>3–5 days after delivery</td></tr>
+      <tr><td>Home, auto, salon</td><td>Email or QR on the invoice</td><td>1–2 h after the job</td></tr>
+      <tr><td>E-commerce</td><td>Email</td><td>3–5 days after delivery</td></tr>
       <tr><td>B2B & agencies</td><td>Email</td><td>After milestones, quarterly</td></tr>
     </table>
   </div>

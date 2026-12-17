@@ -125,11 +125,6 @@
       ).join('');
       code.value = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;margin:0 auto;background:#f5f5f7;border-radius:16px"><tr><td style="padding:24px;text-align:center;font:600 17px -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#111111">${d.question.replace(/</g, '&lt;')}<div style="margin-top:14px">${btns}</div></td></tr></table>`;
       $$('[data-score-link]').forEach((a) => { a.href = linkFor(a.dataset.scoreLink, 'email'); });
-      const sms = $('[data-sms-code]');
-      if (sms) {
-        const extra = (merge.value || '').trim().replace(/^[?&]/, '');
-        sms.value = `Thanks for visiting ${d.business}! How did we do? ${d.link}${d.link.includes('?') ? '&' : '?'}ch=sms${extra ? '&' + extra : ''}`;
-      }
     };
     merge.addEventListener('input', build);
     build();

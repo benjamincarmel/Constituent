@@ -136,7 +136,7 @@
     const firstErr = form.querySelector('.q .q__error');
     if (firstErr && mode === 'steps') { current = Math.max(0, visibleSteps().indexOf(firstErr.closest('[data-step]'))); }
 
-    /* One-click capture from email/SMS (?score=N) */
+    /* One-click capture from email (?score=N) */
     const prefill = form.dataset.prefill;
     if (prefill !== '' && primaryScore() !== null) {
       const fd = new FormData();

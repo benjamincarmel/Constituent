@@ -6,7 +6,7 @@
  * metrics (NPS, 1–5 rating, sentiment, quote) → insert/complete response →
  * counters → alerts + webhook.
  *
- * One-click capture: a score tapped in an email/SMS creates a partial
+ * One-click capture: a score tapped in an email creates a partial
  * response (completed = 0) via vote(). The full form later completes that
  * same row, so a score is never lost if the customer closes the tab.
  */
